@@ -1,7 +1,7 @@
 (()=>{'use strict';
 /* Trackeamento da LP; Purchase é responsabilidade do checkout, nunca desta página. */
 const config=window.ALMOFADAS_CONFIG||{};
-const price=Number(config.price)||47;
+const price=Number(config.price)||29;
 const currency=config.currency||'BRL';
 const name=config.productName||'Almofadas de Natal: 4 Projetos de Crochê';
 const product={content_name:name,content_ids:[String(config.productId||'1219106')],content_type:'product',value:price,currency:currency,num_items:1};
