@@ -41,6 +41,8 @@ try{
 }catch(_){}
 if(destination){
   document.querySelectorAll('[data-checkout]').forEach(button=>{
+    const raw=button.getAttribute?button.getAttribute('href'):button.href;
+    if(typeof raw==='string'&&(raw.startsWith('#')||raw.includes('#oferta')))return;
     const link=document.createElement('a');
     link.className=button.className;
     link.dataset.checkout='';

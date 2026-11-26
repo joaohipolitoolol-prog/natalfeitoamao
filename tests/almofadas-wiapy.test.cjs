@@ -16,14 +16,31 @@ function boot({query='',saved=null,blocked=false,checkout=null}={}){
   return {ctx,anchors,calls,scripts};
 }
 test('main and recovery HTML have Wiapy fallbacks at their existing prices',()=>{
-  for(const [path,url,amount,count] of [['dist/almofadas-natalinas/index.html','https://pay.wiapy.com/WRskTegblPLb','29',3],['dist/almofadas-natalinas/voltar/index.html','https://pay.wiapy.com/WJ8n4OXg_rU','24,90',1]]){
+  for(const [path,url,amount,count,cache] of [['dist/almofadas-natalinas/index.html','https://pay.wiapy.com/WRskTegblPLb','29',1,'wiapy20261126mob'],['dist/almofadas-natalinas/voltar/index.html','https://pay.wiapy.com/WJ8n4OXg_rU','24,90',1,'wiapy20261126bf']]){
     const html=fs.readFileSync(path,'utf8');
     const tags=[...html.matchAll(/<a\b[^>]*data-checkout[^>]*>/g)];
     assert.equal(tags.length,count);for(const tag of tags)assert.ok(tag[0].includes(url));
     assert.equal(html.includes('pay.cakto.com.br'),false);
     assert.ok(html.includes(`R$ ${amount}`));
-    assert.ok(html.includes('almofadas-config-v2.js?v=wiapy20261126bf'));
+    assert.ok(html.includes('almofadas-config-v2.js?v='+cache));
   }
+});
+test('top and middle CTAs scroll to the offer and are not rewritten as checkout links',()=>{
+  const html=fs.readFileSync('dist/almofadas-natalinas/index.html','utf8');
+  const offerCtas=[...html.matchAll(/<a class="cta"[^>]*href="#oferta"[^>]*>/g)];
+  assert.ok(offerCtas.length>=2);
+  for(const tag of offerCtas)assert.equal(tag[0].includes('data-checkout'),false);
+  assert.ok(html.includes('Clique no botão abaixo'));
+  assert.ok(html.includes('Receba o acesso no seu e-mail na hora'));
+  assert.ok(html.includes('almofadas-thumb-1x1-20261126.webp'));
+  const hashAnchor={className:'cta',innerHTML:'Ver oferta',href:'#oferta',dataset:{},events:{},getAttribute(){return '#oferta'},setAttribute(){},addEventListener(){},replaceWith(a){Object.assign(this,a)}};
+  const calls=[],scripts=[],storage=new Map();
+  const ctx={URL,URLSearchParams,Intl,Date,Object,Number,String,JSON,location:{search:''},sessionStorage:{getItem:()=>null,setItem(){}},document:{head:{appendChild:s=>scripts.push(s)},createElement:()=>({dataset:{},events:{},setAttribute(){},addEventListener(){}}),querySelectorAll:s=>s.includes('data-checkout')?[hashAnchor]:[],querySelector:()=>null}};
+  ctx.window=ctx;ctx.fbq=(...a)=>calls.push(a);
+  vm.runInNewContext(configSource,ctx);
+  vm.runInNewContext(pageSource,ctx);
+  assert.equal(hashAnchor.href,'#oferta');
+  assert.equal(calls.some(x=>x.includes('InitiateCheckout')||x.includes('Purchase')),false);
 });
 test('all CTAs preserve campaign identifiers and Unicode without leaking unrelated parameters',()=>{
   const values={utm_source:'meta',utm_medium:'paid',utm_campaign:'Natal & crochê',utm_content:'avó',utm_term:'artesãs',utm_id:'campaign',fbclid:'click',gclid:'google',ttclid:'tt',xcod:'x',sck:'ad',src:'feed',src_id:'id'};
