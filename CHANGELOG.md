@@ -4,7 +4,7 @@ Toda alteração neste repositório adiciona uma linha abaixo com a data (fuso A
 
 ## 2026-12-03
 
-- 2026-12-03 — Documentação inicial para qualquer IA: README, AGENTS e CHANGELOG (só docs, sem mudança de código). — `7ab5d17`
+- 2026-12-03 — Documentação inicial para qualquer IA: README, AGENTS e CHANGELOG (só docs, sem mudança de código). — `e7efff8`
 
 ## Histórico recente (a partir de 29/10/2026 neste clone)
 
