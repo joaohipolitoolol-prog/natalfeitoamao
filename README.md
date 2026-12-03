@@ -1,54 +1,48 @@
-# Natal Feito à Mão
+# Natal Feito à Mão (várias LPs)
 
-Landing page estática da oferta principal:
+Monorepo de landings de Natal e afins. A oferta **atual da raiz** é Almofadas Natalinas (crochê), não mais o presépio de feltro.
 
-- `dist/index.html`: Presépio de Feltro com Moldes, R$37 (+ order bump R$27).
+Repo: `joaohipolitoolol-prog/natalfeitoamao`.
 
-## Abrir localmente
+## Ao vivo
 
-Abra `dist/index.html` no navegador.
-
-## Conectar checkout e pixel
-
-Abra `dist/assets/app.js` e preencha no início do arquivo:
-
-```js
-const checkoutUrls = {
-  feltro: "https://seu-checkout-feltro.com",
-  feltroBump: "https://seu-checkout-feltro-com-bump.com"
-};
-
-const metaPixelId = "SEU_PIXEL_ID";
-```
-
-- `feltro`: checkout só do pacote (R$37).
-- `feltroBump`: checkout com moldes extras de árvore/estrelas (R$64).
-- `metaPixelId`: ID do Meta Pixel (PageView + InitiateCheckout).
-
-Enquanto as URLs estiverem vazias, os botões abrem o aviso de checkout não configurado.
-
-## O que a LP já faz
-
-- Marca **Natal Feito à Mão** no hero
-- Avatar único: montar o presépio em casa (hobby natalino)
-- Urgência dinâmica até 25/12
-- Prova social (troque os 3 depoimentos por relatos reais antes de anunciar)
-- Transparência de materiais (R$60 a R$90 à parte)
-- Order bump + total dinâmico
-- Sticky CTA e garantia de 7 dias
-
-## Antes de tráfego pago
-
-1. Preencher `checkoutUrls` e `metaPixelId` em `app.js`
-2. Substituir depoimentos por clientes reais (com autorização)
-3. Criar o checkout do bump (R$64) ou o mesmo checkout com order bump nativo da plataforma
-4. Confirmar que os PDFs de entrega existem e a automação envia o acesso
+- URL: https://natalfeitoamao.vercel.app (redireciona para `/almofadas-natalinas`)
+- ESP: https://natalfeitoamao.vercel.app/cojines-navidenos
+- O projeto Vercel **não aparece** no time `joaos-projects-251e5765` com o nome `natalfeitoamao`. O site está no ar (último HTML em 26/11/2026, alinhado ao último push). Trate a conexão/conta do projeto como **incerta** até alguém confirmar o nome do projeto e como publica (provavelmente CLI).
 
 ## Estrutura
 
-- `dist/assets/styles.css`: identidade visual e responsividade
-- `dist/assets/app.js`: checkout, bump, pixel, urgência, sticky, modal
-- `dist/assets/presepio-feltro.png`: imagem principal
-- `.openai/hosting.json`: configuração ChatGPT Sites
+- `vercel.json` — `outputDirectory: dist`, redirect `/` → `/almofadas-natalinas`
+- `dist/` — o que a Vercel publica (não apague; é a pasta de saída)
+- `dist/almofadas-natalinas/` — LP BR vigente
+- `dist/cojines-navidenos/` — LP ES
+- `dist/assets/` — JS, CSS e imagens compartilhados (vários arquivos versionados; use o que a página vigente já aponta)
+- `dist/index.html` e outras pastas em `dist/` — LPs antigas ou paralelas (presépio, cursos, Halloween, etc.). Não apagar.
+- `delivery/` — PDFs e setup de entrega (almofadas, presépio, Hotmart ES)
+- `docs/releases/` — notas de releases antigas
+- `api/` — `geo.js`, `rates.js`
+- `tests/` — testes de checkout/tracking
+- `halloween-it/`, `halloween-it-v2/` — LPs à parte, fora do `dist`
+- `.openai/hosting.json` — config de ChatGPT Sites; não é o deploy da Vercel
 
-O pacote não contém os moldes finais PDF, só a página de venda.
+## Onde mexer (oferta vigente)
+
+### Almofadas BR (`/almofadas-natalinas`)
+
+- Textos: `dist/almofadas-natalinas/index.html`
+- Checkout, preço e pixels: `dist/assets/almofadas-config-v2.js`
+  - Checkout Wiapy: `pay.wiapy.com/WRskTegblPLb`
+  - Preço atual: **R$ 29** (âncora R$ 47 no HTML)
+- Lógica da página: `dist/assets/almofadas-page-v4-20261024.js`
+- Página de saída: pasta `voltar` da oferta + `natal-exit-prompt-v4-20261024.js`
+- Imagens: `dist/assets/almofadas-*.webp`
+
+### Cojines ES (`/cojines-navidenos`)
+
+- Textos: `dist/cojines-navidenos/index.html`
+- Checkout e preço: `dist/assets/cojines-config-es-v2.js` (Hotmart, **US$ 12**)
+- Página: `dist/assets/cojines-page-es-v3-20261024.js`
+
+Outras ofertas em `dist/` têm o próprio `index.html` e um JS de config/checkout em `dist/assets/`. Confira o `<script src>` da página antes de editar um arquivo antigo (`-v1`, `app.js` do feltro, Cakto, etc.).
+
+O README antigo falava do presépio de feltro a R$ 37 em `dist/index.html` e `dist/assets/app.js`. Isso **não** é mais a raiz do site.
